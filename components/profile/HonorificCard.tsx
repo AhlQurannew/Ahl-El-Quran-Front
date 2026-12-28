@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import accountSettingsAPI from '@/app/API/accountSettings';
-import authAPI from '@/app/API/auth';
 import { useConfirm } from '@/components/ui/ConfirmProvider';
 import { useAuthStore } from '@/store/authStore';
 import { t } from '@/i18n';
@@ -17,16 +16,8 @@ export function HonorificCard() {
   const setUser = useAuthStore((s) => s.setUser);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  // The main administrator (super admin) is only ever addressed as « سيدي ».
-  const [isMainAdmin, setIsMainAdmin] = useState(false);
-  const isAdmin = user?.role === 'ADMIN';
-  useEffect(() => {
-    if (!isAdmin) return;
-    authAPI.getCurrentAdmin()
-      .then((me: { is_main?: boolean }) => setIsMainAdmin(!!me.is_main))
-      .catch(() => setIsMainAdmin(false));
-  }, [isAdmin]);
-  const current: Honorific = user?.honorific === 'female' && !isMainAdmin ? 'female' : 'male';
+  // Administrators and inspectors are always addressed as « سيدي »: nothing to choose.
+  const current: Honorific = user?.honorific === 'female' ? 'female' : 'male';
 
   const choose = async (value: Honorific) => {
     if (value === current || !user) return;
@@ -45,8 +36,10 @@ export function HonorificCard() {
 
   const options: { value: Honorific; label: string }[] = [
     { value: 'male', label: t('سيدي') },
-    ...(isMainAdmin ? [] : [{ value: 'female' as const, label: t('سيدتي') }]),
+    { value: 'female', label: t('سيدتي') },
   ];
+
+  if (!user || user.role === 'ADMIN') return null;
 
   return (
     <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
