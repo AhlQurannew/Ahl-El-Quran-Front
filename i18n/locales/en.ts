@@ -1464,7 +1464,7 @@ const en: Record<string, string> = {
   "لا يمكنك تغيير حالة هذا الحساب": "You cannot change the status of this account",
   "المسؤول والمفتشون": "Administrator & inspectors",
   "غرفة المسؤول والمفتشين": "Administrator & inspectors room",
-  "غرفة خاصة لا تراها المدارس": "Private room, not visible to schools",
+  "غرفة خاصة بالمسؤولين وبالمفتشين": "Private room for administrators and inspectors",
   "هذه الغرفة مخصصة للمسؤول والمفتشين": "This room is reserved for the administrator and inspectors",
   "12 حرفاً على الأقل. انسخها وأرسلها إلى المسؤول الجديد.": "At least 12 characters. Copy it and send it to the new administrator.",
   "أنت": "You",

@@ -74,7 +74,7 @@ export default function AdminMessagesPage() {
               </span>
               <span className="min-w-0">
                 <span className={cn('block truncate text-sm font-semibold', selected?.id === STAFF_ROOM ? 'text-white' : 'text-indigo-900')}>{t('المسؤول والمفتشون')}</span>
-                <span className={cn('block truncate text-xs', selected?.id === STAFF_ROOM ? 'text-white/80' : 'text-indigo-700/80')}>{t('غرفة خاصة لا تراها المدارس')}</span>
+                <span className={cn('block truncate text-xs', selected?.id === STAFF_ROOM ? 'text-white/80' : 'text-indigo-700/80')}>{t('غرفة خاصة بالمسؤولين وبالمفتشين')}</span>
               </span>
             </button>
             <p className="mb-1 px-2 text-[11px] font-semibold uppercase tracking-wide text-gray-400">{t('المدارس')}</p>
