@@ -33,13 +33,23 @@ html[dir="ltr"] {
   direction: ltr;
 }
 
-/* Laptop screens at 100% zoom: every size is in rem, so a smaller root makes the whole
-   interface fit as it does at 90% zoom, without the user having to zoom out. */
-@media screen and (min-width: 1024px) and (max-width: 1599px), screen and (min-width: 1024px) and (max-height: 860px) {
-  html { font-size: 93.75%; }
-}
-@media screen and (min-width: 1024px) and (max-width: 1439px), screen and (min-width: 1024px) and (max-height: 720px) {
+/* Laptop and Full HD screens at 100% zoom: every size is in rem, so a smaller root makes the whole
+   interface fit as it does when zoomed out, without the user having to zoom out. A 1920x1080 screen
+   leaves about 920px of height once the taskbar and the browser bars are taken. */
+@media screen and (min-width: 1024px) and (max-width: 1599px), screen and (min-width: 1024px) and (max-height: 1000px) {
   html { font-size: 87.5%; }
+}
+@media screen and (min-width: 1024px) and (max-width: 1279px), screen and (min-width: 1024px) and (max-height: 760px) {
+  html { font-size: 81.25%; }
+}
+
+/* Thin, quiet scrollbars instead of the thick Windows ones with arrows. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.18) transparent;
+}
+aside * {
+  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
 }
 
 body {
