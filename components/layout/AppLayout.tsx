@@ -13,7 +13,7 @@ import { t } from '@/i18n';
 
 /** Pages a role never has in its menu; their APIs refuse it, so it should not land there. */
 const BLOCKED_ROUTES: Record<string, string[]> = {
-  TEACHER: ['/teachers', '/supervisors', '/guardians', '/teacher-attendance', '/track-memorization', '/dashboard'],
+  TEACHER: ['/teachers', '/supervisors', '/guardians', '/teacher-attendance', '/track-memorization', '/dashboard', '/specialities'],
   SUPERVISOR: ['/supervisors', '/notes', '/dashboard'],
   CHIEF_SUPERVISOR: ['/notes', '/dashboard'],
 };

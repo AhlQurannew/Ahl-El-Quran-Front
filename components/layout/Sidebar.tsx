@@ -188,7 +188,6 @@ const teacherNavGroups: NavGroup[] = [
     items: [
       { label: 'الطلاب', href: '/students', icon: <Users size={18} /> },
       { label: 'الحلقات', href: '/lectures', icon: <BookOpen size={18} /> },
-      { label: 'الأقسام والتخصصات', href: '/specialities', icon: <Layers size={18} /> },
       { label: 'الامتحانات', href: '/exams', icon: <FileCheck2 size={18} /> },
       { label: 'حضور الطلاب', href: '/attendance', icon: <UserCheck size={18} /> },
       { label: 'الحفظ والمراجعة', href: '/memorization', icon: <GraduationCap size={18} /> },

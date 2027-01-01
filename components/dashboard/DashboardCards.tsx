@@ -1,5 +1,6 @@
 'use client';
 
+import { cn } from '@/utils/cn';
 import { describeError } from '@/utils/errorMessages';
 import { addressed } from '@/utils/address';
 import { logout } from '@/utils/auth';
@@ -115,7 +116,6 @@ export function DashboardCards() {
     { title: t("الخطة والمراجعة"), icon: <Calendar className="w-16 h-16" />, href: '/memorization', variant: 'action' },
     { title: t("غرفة المحادثة"), icon: <MessageSquare className="w-16 h-16" />, href: '/messages', variant: 'action' },
     { title: t("الامتحانات"), icon: <FileCheck2 className="w-16 h-16" />, href: '/exams', variant: 'action' },
-    { title: t("الأقسام والتخصصات"), icon: <Layers className="w-16 h-16" />, href: '/specialities', variant: 'action' },
   ] : [
     { title: t("حضور الطلاب"), icon: <UserCheck className="w-16 h-16" />, href: '/attendance', variant: 'action' },
     { title: t("حضور المعلمين"), icon: <ClipboardCheck className="w-16 h-16" />, href: '/teacher-attendance', variant: 'action' },
@@ -209,7 +209,8 @@ export function DashboardCards() {
       {/* Action Cards */}
       <div>
         <h3 className="text-sm font-bold text-gray-500 mb-3 px-1">{t("الإجراءات السريعة")}</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* Four teacher shortcuts fill one row; the six staff shortcuts make two rows of three. */}
+        <div className={cn('grid grid-cols-1 sm:grid-cols-2 gap-4', actionCards.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3')}>
           {actionCards.map((card, index) => (
             <Link
               key={index}
